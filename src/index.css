@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Car Wash Design System - Immersive aquatic theme */
+
+@layer base {
+  :root {
+    /* Core car wash theme colors */
+    --background: 210 100% 98%;
+    --foreground: 220 100% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 100% 15%;
+
+    --popover: 200 50% 95%;
+    --popover-foreground: 220 100% 15%;
+
+    /* Primary: Deep ocean blue */
+    --primary: 220 100% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Chrome silver */
+    --secondary: 0 0% 75%;
+    --secondary-foreground: 220 100% 15%;
+
+    /* Sky blue for backgrounds */
+    --sky-blue: 200 100% 70%;
+    --sky-blue-foreground: 220 100% 15%;
+
+    /* Navy for depth */
+    --navy: 220 100% 20%;
+    --navy-foreground: 0 0% 100%;
+
+    /* Chrome accents */
+    --chrome: 0 0% 85%;
+    --chrome-foreground: 220 100% 15%;
+
+    /* Yellow for CTAs */
+    --yellow-accent: 45 100% 60%;
+    --yellow-accent-foreground: 220 100% 15%;
+
+    /* Foam white */
+    --foam: 0 0% 98%;
+    --foam-foreground: 220 100% 15%;
+
+    --muted: 200 50% 95%;
+    --muted-foreground: 220 50% 40%;
+
+    --accent: 200 100% 70%;
+    --accent-foreground: 220 100% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 30% 90%;
+    --input: 200 30% 95%;
+    --ring: 200 100% 70%;
+
+    /* Car wash specific gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(var(--navy)), hsl(var(--sky-blue)));
+    --gradient-foam: linear-gradient(180deg, hsl(var(--foam)), hsl(var(--chrome)));
+    --gradient-bubble: radial-gradient(circle, hsl(var(--sky-blue) / 0.3), transparent);
+    --gradient-water: linear-gradient(45deg, hsl(var(--sky-blue)), hsl(var(--primary)));
+    --gradient-shine: linear-gradient(90deg, transparent, hsl(var(--chrome) / 0.5), transparent);
+
+    /* Shadows for depth */
+    --shadow-bubble: 0 4px 20px hsl(var(--sky-blue) / 0.3);
+    --shadow-water: 0 8px 30px hsl(var(--primary) / 0.4);
+    --shadow-foam: 0 2px 15px hsl(var(--chrome) / 0.5);
+
+    /* Animation speeds */
+    --animation-bubble: 3s infinite ease-in-out;
+    --animation-water: 2s infinite linear;
+    --animation-ripple: 0.6s ease-out;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Bubble animations */
+  .bubble {
+    @apply absolute rounded-full pointer-events-none;
+    background: var(--gradient-bubble);
+    animation: float var(--animation-bubble);
+  }
+
+  .bubble-small {
+    @apply w-2 h-2;
+  }
+
+  .bubble-medium {
+    @apply w-4 h-4;
+  }
+
+  .bubble-large {
+    @apply w-6 h-6;
+  }
+
+  /* Button variants for car wash theme */
+  .btn-wash {
+    @apply relative px-6 py-3 bg-yellow-accent text-yellow-accent-foreground font-semibold rounded-lg;
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-lg;
+    box-shadow: var(--shadow-water);
+  }
+
+  .btn-wash:hover {
+    @apply animate-pulse;
+  }
+
+  .btn-wash::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300;
+    background: var(--gradient-shine);
+  }
+
+  .btn-wash:hover::before {
+    @apply opacity-100;
+    animation: shine 1s ease-in-out;
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    @apply backdrop-blur-md bg-white/20 border border-white/30;
+  }
+
+  /* Water ripple effect */
+  .ripple {
+    @apply relative overflow-hidden;
+  }
+
+  .ripple::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 pointer-events-none;
+    background: radial-gradient(circle, hsl(var(--sky-blue) / 0.5) 0%, transparent 70%);
+    transform: scale(0);
+    transition: transform var(--animation-ripple), opacity var(--animation-ripple);
+  }
+
+  .ripple:hover::after {
+    @apply opacity-100;
+    transform: scale(4);
+  }
+
+  /* Foam texture overlay */
+  .foam-overlay {
+    background: 
+      radial-gradient(circle at 20% 20%, hsl(var(--foam) / 0.8) 2px, transparent 2px),
+      radial-gradient(circle at 80% 80%, hsl(var(--chrome) / 0.6) 1px, transparent 1px),
+      radial-gradient(circle at 40% 60%, hsl(var(--sky-blue) / 0.3) 1px, transparent 1px);
+    background-size: 15px 15px, 10px 10px, 8px 8px;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes float {
+    0%, 100% { 
+      transform: translateY(0) rotate(0deg); 
+      opacity: 0.7;
+    }
+    50% { 
+      transform: translateY(-20px) rotate(180deg); 
+      opacity: 1;
+    }
+  }
+
+  @keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+  }
+
+  @keyframes drip {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Animation classes */
+  .animate-wave {
+    animation: wave 2s ease-in-out infinite;
+  }
+
+  .animate-drip {
+    animation: drip 3s linear infinite;
+  }
+
+  .animate-sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+}
